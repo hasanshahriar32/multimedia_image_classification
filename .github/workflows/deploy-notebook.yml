@@ -36,10 +36,100 @@ jobs:
     - name: Convert notebook to HTML
       run: |
         jupyter nbconvert --to html \
-          --template lab \
-          --no-input \
+          --template classic \
           --output-dir=./docs \
           image_compression_demo.ipynb
+    
+    - name: Enhance notebook styling
+      run: |
+        cat >> docs/image_compression_demo.html << 'EOF'
+        <style>
+        body {
+            background: #f5f7fa !important;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+        }
+        #notebook-container {
+            max-width: 1200px !important;
+            margin: 40px auto !important;
+            padding: 40px !important;
+            background: white !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+            border-radius: 12px !important;
+        }
+        .cell {
+            margin-bottom: 30px !important;
+        }
+        div.input_area {
+            border-radius: 8px !important;
+            border: 1px solid #e2e8f0 !important;
+            background: #f8f9fa !important;
+        }
+        div.output_area {
+            border-radius: 8px !important;
+            padding: 15px !important;
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            margin-top: 10px !important;
+        }
+        .prompt {
+            font-family: 'Monaco', 'Menlo', monospace !important;
+            color: #667eea !important;
+            font-weight: 600 !important;
+        }
+        div.text_cell_render {
+            padding: 15px !important;
+        }
+        div.text_cell_render h1 {
+            color: #2d3748 !important;
+            border-bottom: 3px solid #667eea !important;
+            padding-bottom: 10px !important;
+            margin-bottom: 20px !important;
+        }
+        div.text_cell_render h2 {
+            color: #667eea !important;
+            margin-top: 30px !important;
+            padding-left: 10px !important;
+            border-left: 4px solid #667eea !important;
+        }
+        div.text_cell_render h3 {
+            color: #764ba2 !important;
+        }
+        code {
+            background: #f1f5f9 !important;
+            padding: 3px 6px !important;
+            border-radius: 4px !important;
+            color: #e53e3e !important;
+            font-family: 'Monaco', 'Menlo', monospace !important;
+        }
+        pre {
+            background: #1e293b !important;
+            padding: 15px !important;
+            border-radius: 8px !important;
+            overflow-x: auto !important;
+        }
+        .highlight {
+            background: #1e293b !important;
+            border-radius: 8px !important;
+        }
+        .output_png img {
+            border-radius: 8px !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+            max-width: 100% !important;
+        }
+        .output_text {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            padding: 15px !important;
+            border-radius: 8px !important;
+            font-family: 'Monaco', 'Menlo', monospace !important;
+        }
+        hr {
+            border: none !important;
+            border-top: 2px solid #e2e8f0 !important;
+            margin: 40px 0 !important;
+        }
+        </style>
+        EOF
     
     - name: Create index page
       run: |
@@ -66,7 +156,7 @@ jobs:
                     padding: 20px;
                 }
                 .container {
-                    max-width: 800px;
+                    max-width: 900px;
                     background: white;
                     border-radius: 20px;
                     box-shadow: 0 20px 60px rgba(0,0,0,0.3);
@@ -74,10 +164,13 @@ jobs:
                     text-align: center;
                 }
                 h1 {
-                    font-size: 2.5rem;
-                    color: #2d3748;
+                    font-size: 2.8rem;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
                     margin-bottom: 20px;
-                    font-weight: 700;
+                    font-weight: 800;
                 }
                 .subtitle {
                     font-size: 1.2rem;
@@ -93,10 +186,18 @@ jobs:
                     text-align: left;
                 }
                 .feature {
-                    padding: 20px;
-                    background: #f7fafc;
-                    border-radius: 10px;
-                    border-left: 4px solid #667eea;
+                    padding: 25px;
+                    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                    border-radius: 15px;
+                    transition: transform 0.3s, box-shadow 0.3s;
+                }
+                .feature:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+                }
+                .feature-icon {
+                    font-size: 2rem;
+                    margin-bottom: 10px;
                 }
                 .feature h3 {
                     color: #667eea;
@@ -110,78 +211,112 @@ jobs:
                 }
                 .btn {
                     display: inline-block;
-                    padding: 18px 40px;
+                    padding: 18px 50px;
                     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
                     color: white;
                     text-decoration: none;
                     border-radius: 50px;
-                    font-size: 1.1rem;
-                    font-weight: 600;
+                    font-size: 1.2rem;
+                    font-weight: 700;
                     transition: transform 0.3s, box-shadow 0.3s;
                     margin-top: 20px;
+                    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
                 }
                 .btn:hover {
                     transform: translateY(-3px);
-                    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+                    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
                 }
                 .tech-stack {
-                    margin-top: 40px;
+                    margin-top: 50px;
                     padding-top: 30px;
                     border-top: 2px solid #e2e8f0;
                 }
                 .tech-stack h3 {
                     color: #2d3748;
-                    margin-bottom: 15px;
+                    margin-bottom: 20px;
+                    font-size: 1.3rem;
                 }
                 .badges {
                     display: flex;
-                    gap: 10px;
+                    gap: 12px;
                     justify-content: center;
                     flex-wrap: wrap;
                 }
                 .badge {
-                    padding: 8px 16px;
-                    background: #edf2f7;
-                    border-radius: 20px;
-                    color: #4a5568;
+                    padding: 10px 20px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    border-radius: 25px;
+                    color: white;
                     font-size: 0.9rem;
-                    font-weight: 500;
+                    font-weight: 600;
+                    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+                }
+                .info-box {
+                    background: #fff5f5;
+                    border-left: 4px solid #f56565;
+                    padding: 20px;
+                    margin: 30px 0;
+                    border-radius: 8px;
+                    text-align: left;
+                }
+                .info-box h4 {
+                    color: #c53030;
+                    margin-bottom: 10px;
+                    font-size: 1.1rem;
+                }
+                .info-box p {
+                    color: #742a2a;
+                    line-height: 1.6;
                 }
             </style>
         </head>
         <body>
             <div class="container">
-                <h1>🖼️ Image Compression Demonstration</h1>
+                <h1>🖼️ Image Compression Demo</h1>
                 <p class="subtitle">
-                    Explore various image compression techniques including JPEG Optimized, 
-                    WebP Lossy, and WebP Lossless compression with interactive visualizations and analysis.
+                    Interactive Jupyter Notebook demonstrating JPEG Optimized, 
+                    WebP Lossy, and WebP Lossless compression with detailed code examples, 
+                    visualizations, and performance analysis.
                 </p>
                 
                 <div class="features">
                     <div class="feature">
-                        <h3>📊 Quality Analysis</h3>
-                        <p>Compare compression ratios and quality levels with detailed charts</p>
+                        <div class="feature-icon">📊</div>
+                        <h3>Quality Analysis</h3>
+                        <p>Detailed compression ratio comparisons with interactive charts</p>
                     </div>
                     <div class="feature">
-                        <h3>🎨 Visual Comparison</h3>
-                        <p>Side-by-side image comparisons of different compression methods</p>
+                        <div class="feature-icon">🎨</div>
+                        <h3>Visual Comparison</h3>
+                        <p>Side-by-side image quality comparisons</p>
                     </div>
                     <div class="feature">
-                        <h3>⚡ WebP Format</h3>
-                        <p>Modern compression with superior results for web applications</p>
+                        <div class="feature-icon">⚡</div>
+                        <h3>WebP Format</h3>
+                        <p>Modern compression for superior web performance</p>
                     </div>
                     <div class="feature">
-                        <h3>🔧 Custom Binary Format</h3>
-                        <p>Advanced compressor with metadata header tracking</p>
+                        <div class="feature-icon">💻</div>
+                        <h3>Full Code Examples</h3>
+                        <p>Complete implementation with explanations</p>
                     </div>
                 </div>
+
+                <div class="info-box">
+                    <h4>📝 What You'll Learn</h4>
+                    <p>
+                        This notebook includes complete Python code for implementing image compression algorithms, 
+                        comparing different compression methods, analyzing quality vs. file size trade-offs, 
+                        and understanding modern image formats. All code cells are visible and ready to run!
+                    </p>
+                </div>
                 
-                <a href="image_compression_demo.html" class="btn">View Notebook →</a>
+                <a href="image_compression_demo.html" class="btn">View Full Notebook →</a>
                 
                 <div class="tech-stack">
-                    <h3>Technologies Used</h3>
+                    <h3>🛠️ Technologies Used</h3>
                     <div class="badges">
-                        <span class="badge">Python</span>
+                        <span class="badge">Python 3.11+</span>
                         <span class="badge">Pillow</span>
                         <span class="badge">Matplotlib</span>
                         <span class="badge">NumPy</span>
