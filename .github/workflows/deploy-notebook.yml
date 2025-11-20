@@ -1,0 +1,207 @@
+name: Deploy Notebook to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install jupyter nbconvert pillow matplotlib numpy
+    
+    - name: Convert notebook to HTML
+      run: |
+        jupyter nbconvert --to html \
+          --template lab \
+          --no-input \
+          --output-dir=./docs \
+          image_compression_demo.ipynb
+    
+    - name: Create index page
+      run: |
+        cat > docs/index.html << 'EOF'
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Image Compression Demonstration</title>
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+                body {
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    min-height: 100vh;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 20px;
+                }
+                .container {
+                    max-width: 800px;
+                    background: white;
+                    border-radius: 20px;
+                    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                    padding: 60px 40px;
+                    text-align: center;
+                }
+                h1 {
+                    font-size: 2.5rem;
+                    color: #2d3748;
+                    margin-bottom: 20px;
+                    font-weight: 700;
+                }
+                .subtitle {
+                    font-size: 1.2rem;
+                    color: #718096;
+                    margin-bottom: 40px;
+                    line-height: 1.6;
+                }
+                .features {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 20px;
+                    margin: 40px 0;
+                    text-align: left;
+                }
+                .feature {
+                    padding: 20px;
+                    background: #f7fafc;
+                    border-radius: 10px;
+                    border-left: 4px solid #667eea;
+                }
+                .feature h3 {
+                    color: #667eea;
+                    margin-bottom: 10px;
+                    font-size: 1.1rem;
+                }
+                .feature p {
+                    color: #4a5568;
+                    font-size: 0.9rem;
+                    line-height: 1.5;
+                }
+                .btn {
+                    display: inline-block;
+                    padding: 18px 40px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    text-decoration: none;
+                    border-radius: 50px;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    transition: transform 0.3s, box-shadow 0.3s;
+                    margin-top: 20px;
+                }
+                .btn:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+                }
+                .tech-stack {
+                    margin-top: 40px;
+                    padding-top: 30px;
+                    border-top: 2px solid #e2e8f0;
+                }
+                .tech-stack h3 {
+                    color: #2d3748;
+                    margin-bottom: 15px;
+                }
+                .badges {
+                    display: flex;
+                    gap: 10px;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                }
+                .badge {
+                    padding: 8px 16px;
+                    background: #edf2f7;
+                    border-radius: 20px;
+                    color: #4a5568;
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1>🖼️ Image Compression Demonstration</h1>
+                <p class="subtitle">
+                    Explore various image compression techniques including JPEG Optimized, 
+                    WebP Lossy, and WebP Lossless compression with interactive visualizations and analysis.
+                </p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <h3>📊 Quality Analysis</h3>
+                        <p>Compare compression ratios and quality levels with detailed charts</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🎨 Visual Comparison</h3>
+                        <p>Side-by-side image comparisons of different compression methods</p>
+                    </div>
+                    <div class="feature">
+                        <h3>⚡ WebP Format</h3>
+                        <p>Modern compression with superior results for web applications</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🔧 Custom Binary Format</h3>
+                        <p>Advanced compressor with metadata header tracking</p>
+                    </div>
+                </div>
+                
+                <a href="image_compression_demo.html" class="btn">View Notebook →</a>
+                
+                <div class="tech-stack">
+                    <h3>Technologies Used</h3>
+                    <div class="badges">
+                        <span class="badge">Python</span>
+                        <span class="badge">Pillow</span>
+                        <span class="badge">Matplotlib</span>
+                        <span class="badge">NumPy</span>
+                        <span class="badge">Jupyter</span>
+                        <span class="badge">WebP</span>
+                    </div>
+                </div>
+            </div>
+        </body>
+        </html>
+        EOF
+    
+    - name: Setup Pages
+      uses: actions/configure-pages@v4
+    
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: './docs'
+    
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4

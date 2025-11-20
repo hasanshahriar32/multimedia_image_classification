@@ -1,0 +1,14 @@
+# Image Processing and Compression
+Pillow>=10.0.0
+
+# Data Visualization
+matplotlib>=3.7.0
+numpy>=1.24.0
+
+# Jupyter Notebook
+jupyter>=1.0.0
+ipykernel>=6.25.0
+notebook>=7.0.0
+
+# Optional: For better image display in notebooks
+ipywidgets>=8.0.0
